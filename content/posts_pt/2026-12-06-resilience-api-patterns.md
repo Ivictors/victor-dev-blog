@@ -8,7 +8,7 @@ layout: post-localized
 translation-id: resilience-api-patterns
 link: /pt/posts/resilience-api-patterns/
 alternate: /en/posts/resilience-api-patterns/
-tags: architecture, resilience, backend
+tags: arquitetura, resiliencia, backend
 author: victor
 ---
 

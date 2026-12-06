@@ -8,7 +8,7 @@ layout: post-localized
 translation-id: aws-iam-ec2-access
 link: /pt/posts/aws-iam-ec2-access/
 alternate: /en/posts/aws-iam-ec2-access/
-tags: aws, security, cloud
+tags: aws, seguranca, nuvem
 author: victor
 ---
 

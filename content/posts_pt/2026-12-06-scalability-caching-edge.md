@@ -8,7 +8,7 @@ layout: post-localized
 translation-id: scalability-caching-edge
 link: /pt/posts/scalability-caching-edge/
 alternate: /en/posts/scalability-caching-edge/
-tags: architecture, scalability, performance
+tags: arquitetura, escalabilidade, desempenho
 author: victor
 ---
 

@@ -8,7 +8,7 @@ layout: post-localized
 translation-id: oauth21-token-lifecycle
 link: /pt/posts/oauth21-token-lifecycle/
 alternate: /en/posts/oauth21-token-lifecycle/
-tags: security, oauth, spring
+tags: seguranca, oauth, spring
 author: victor
 ---
 

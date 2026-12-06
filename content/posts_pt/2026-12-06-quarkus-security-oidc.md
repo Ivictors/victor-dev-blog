@@ -8,7 +8,7 @@ layout: post-localized
 translation-id: quarkus-security-oidc
 link: /pt/posts/quarkus-security-oidc/
 alternate: /en/posts/quarkus-security-oidc/
-tags: java, quarkus, security
+tags: java, quarkus, seguranca
 author: victor
 ---
 

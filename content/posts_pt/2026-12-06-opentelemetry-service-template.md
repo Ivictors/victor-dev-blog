@@ -8,7 +8,7 @@ layout: post-localized
 translation-id: opentelemetry-service-template
 link: /pt/posts/opentelemetry-service-template/
 alternate: /en/posts/opentelemetry-service-template/
-tags: observability, opentelemetry, microservices
+tags: observabilidade, opentelemetry, microsservicos
 author: victor
 ---
 
