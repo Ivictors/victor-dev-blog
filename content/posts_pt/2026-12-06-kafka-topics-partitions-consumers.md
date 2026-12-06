@@ -8,7 +8,7 @@ layout: post-localized
 translation-id: kafka-topics-partitions-consumers
 link: /pt/posts/kafka-topics-partitions-consumers/
 alternate: /en/posts/kafka-topics-partitions-consumers/
-tags: kafka, architecture, messaging
+tags: kafka, arquitetura, mensageria
 author: victor
 ---
 

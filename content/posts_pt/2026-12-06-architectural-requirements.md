@@ -8,7 +8,7 @@ layout: post-localized
 translation-id: architectural-requirements
 link: /pt/posts/architectural-requirements/
 alternate: /en/posts/architectural-requirements/
-tags: architecture, software-engineering
+tags: arquitetura, engenharia-de-software
 author: victor
 ---
 

@@ -8,7 +8,7 @@ layout: post-localized
 translation-id: java-virtual-threads
 link: /pt/posts/java-virtual-threads/
 alternate: /en/posts/java-virtual-threads/
-tags: java, concurrency, performance
+tags: java, concorrencia, desempenho
 author: victor
 ---
 

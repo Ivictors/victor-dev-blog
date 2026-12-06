@@ -8,7 +8,7 @@ layout: post-localized
 translation-id: api-gateway-kong
 link: /pt/posts/api-gateway-kong/
 alternate: /en/posts/api-gateway-kong/
-tags: architecture, api, kong
+tags: arquitetura, api, kong
 author: victor
 ---
 

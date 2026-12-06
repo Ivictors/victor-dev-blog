@@ -8,7 +8,7 @@ layout: post-localized
 translation-id: ddd-core-domain
 link: /pt/posts/ddd-core-domain/
 alternate: /en/posts/ddd-core-domain/
-tags: ddd, architecture, software-engineering
+tags: ddd, arquitetura, engenharia-de-software
 author: victor
 ---
 
