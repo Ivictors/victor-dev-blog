@@ -37,3 +37,11 @@ Observability does not prevent failures. It shortens the path from a symptom to 
 Context propagation connects the span created by the caller to the span created by the downstream service. For HTTP, W3C Trace Context is commonly used; for messages, the context belongs in message metadata. Do not propagate credentials or sensitive baggage to external systems.
 
 **Sources:** [OpenTelemetry signals](https://opentelemetry.io/docs/concepts/signals/) and [context propagation](https://opentelemetry.io/docs/concepts/context-propagation/).
+
+<!-- deepened-2026 -->
+
+## Make the trace actionable
+
+Propagate context across HTTP and messaging, use stable service attributes, and connect logs to trace and span IDs. Validate the setup with a controlled failure and inspect the complete path, not only the edge error.
+
+**Further reading:** [OpenTelemetry concepts](https://opentelemetry.io/docs/concepts/), [OpenTelemetry context propagation](https://opentelemetry.io/docs/concepts/context-propagation/).

@@ -54,3 +54,9 @@ For a complex change, ask the model to identify files, dependencies, risks, and 
 The objective is not to produce a document for every edit. It is to keep the reasoning proportional to the risk and make important decisions explicit.
 
 AI-assisted development works best when context, requirements, controlled autonomy, and objective validation are combined. The model accelerates implementation; the specification keeps the result accountable.
+
+<!-- deepened-2026 -->
+
+## Turn the specification into evidence
+
+State actors, invariants, failure cases, non-goals, and acceptance criteria. Each criterion should point to a test, inspection, or execution evidence. **References:** [EARS](https://alistairmavin.com/ears/), [OWASP AI Exchange](https://owasp.org/www-project-ai-exchange/).

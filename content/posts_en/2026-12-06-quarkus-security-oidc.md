@@ -17,3 +17,15 @@ An identity provider authenticates the user and issues tokens. Quarkus validates
 ## A practical review
 
 The design should state its limits, failure behavior, and evidence. A pattern is useful when it makes a trade-off visible and gives the team a way to verify the result.
+
+<!-- deepened-2026 -->
+
+## Authentication is only the first boundary
+
+OIDC connects an application to an identity provider. The provider authenticates the user; Quarkus validates the token and builds a `SecurityIdentity`. The application still decides whether that identity may access a resource. A valid token can belong to the wrong audience, tenant, or resource owner.
+
+For bearer-token services, validate issuer, audience, signature, expiry, and required scopes or roles. For browser applications, Authorization Code Flow keeps the user interaction at the provider and returns tokens through the application flow. Do not place a client secret in browser code. Use exact redirect URIs and protect state and nonce values according to the provider guidance.
+
+Authorization should be tested at the endpoint and business layers. Include cases for no token, malformed token, expired token, wrong audience, missing role, and a valid role attempting to access another user’s resource. Quarkus supports annotations such as `@RolesAllowed`, but annotations do not replace domain ownership checks.
+
+**References:** [Quarkus Security](https://quarkus.io/guides/security/), [Quarkus OIDC authorization code flow](https://quarkus.io/guides/security-oidc-code-flow-authentication).

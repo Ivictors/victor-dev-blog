@@ -17,3 +17,15 @@ A topic is a logical stream and a partition is an ordered append-only log. Offse
 ## A practical review
 
 The design should state its limits, failure behavior, and evidence. A pattern is useful when it makes a trade-off visible and gives the team a way to verify the result.
+
+<!-- deepened-2026 -->
+
+## The partition is the unit of order and parallelism
+
+Kafka stores records in partitions, not in one global queue. The producer chooses a partition directly or through a key. Records with the same key are normally routed to the same partition, which preserves their order relative to one another. A larger partition count increases possible parallelism but also increases file handles, replication work, rebalancing cost, and operational overhead.
+
+A consumer group receives assignments from the group coordinator. When a member joins or leaves, a rebalance can pause or move work. A consumer must process records and commit offsets within a strategy that matches the business. Committing before the side effect risks data loss; committing after the side effect can cause a redelivery. The application therefore needs idempotent handlers or an atomic boundary at the destination.
+
+Retention is independent of consumption. Kafka does not delete a record merely because one group read it. The topic retention policy decides how long records remain, while the group offset records where a consumer intends to continue. Monitor consumer lag, rebalance frequency, under-replicated partitions, and error rates.
+
+**References:** [Apache Kafka documentation](https://kafka.apache.org/documentation/), [Kafka consumer design](https://kafka.apache.org/documentation/#intro_consumers).

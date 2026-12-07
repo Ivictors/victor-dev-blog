@@ -39,3 +39,11 @@ Choose choreography when the flow and ownership remain easy to understand. Choos
 The saga guarantees a sequence of local commits and business compensations. It does not provide the atomicity of one transaction across all services. That distinction should appear in the API contract and in operational alerts.
 
 **Source:** [Microservices.io — Saga pattern](https://microservices.io/patterns/data/saga.html).
+
+<!-- deepened-2026 -->
+
+## Compensation is a business decision
+
+A compensating action is not a database rollback. Define what users see after partial completion, whether compensation can fail, and how an operator retries or reconciles the saga. Keep an idempotency key for each step.
+
+**Further reading:** [Microservices.io Saga pattern](https://microservices.io/patterns/data/saga.html).

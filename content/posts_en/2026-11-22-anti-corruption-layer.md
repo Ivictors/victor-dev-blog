@@ -36,3 +36,14 @@ Use the pattern when integrating a legacy system, supplier, or another bounded c
 Test the ACL with unknown codes, missing fields, timeouts, and version changes. A translation that works only for the happy path can still leak external assumptions into the domain.
 
 **Source:** [Microservices.io — Anti-corruption layer](https://microservices.io/patterns/refactoring/anti-corruption-layer.html).
+
+<!-- deepened-2026 -->
+
+## Review checklist
+
+- Identify the external model and the internal model separately.
+- Keep translation code at the integration boundary.
+- Test unknown, deprecated, and conflicting values.
+- Record who owns each contract change.
+
+**Further reading:** [Martin Fowler: Anti-Corruption Layer](https://martinfowler.com/bliki/AntiCorruptionLayer.html), [DDD reference](https://www.domainlanguage.com/ddd/).

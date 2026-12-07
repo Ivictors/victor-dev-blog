@@ -45,3 +45,11 @@ Microservices are useful when their boundaries improve independent change. The S
 Watch for fewer coordinated deployments, clear ownership of data, and contracts that change independently. A chain of synchronous calls through almost every service or frequent direct access to another service's tables is evidence that the boundary needs review.
 
 **Source:** [Martin Fowler — Microservices](https://martinfowler.com/articles/microservices.html) and [Strangler Fig Application](https://martinfowler.com/bliki/StranglerFigApplication.html).
+
+<!-- deepened-2026 -->
+
+## Evidence that a boundary works
+
+Look for fewer coordinated changes, one owner for each data set, and contracts that can evolve independently. If every request crosses most services or teams still edit shared tables, the boundary is not complete.
+
+**Further reading:** [Strangler Fig](https://martinfowler.com/bliki/StranglerFigApplication.html), [Microservices architecture](https://microservices.io/).

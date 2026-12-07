@@ -47,3 +47,9 @@ Também não basta substituir uma transação local por várias chamadas remotas
 Eu começaria com uma fronteira de domínio clara, um motivo verificável para separá-la e um plano de dados e operação. Se não consigo explicar quem é dono de cada regra, como a mudança será implantada e o que ocorre em uma falha parcial, a extração ainda não está pronta. A arquitetura melhora quando essas decisões ficam explícitas, seja em um monólito modular, seja em serviços separados.
 
 **Leituras:** [Strangler Fig, de Martin Fowler](https://martinfowler.com/bliki/StranglerFigApplication.html). Este texto foi elaborado a partir das minhas notas de Full Cycle sobre fundamentos de arquitetura, DDD e migração de monólito para microsserviços.
+
+<!-- deepened-2026 -->
+
+## A extração muda ownership
+
+Um serviço é útil quando um time consegue cuidar de comportamento, dados, deploy e operação com menos mudanças coordenadas. Strangler Fig encaminha uma capacidade ao componente novo enquanto o restante permanece no monólito. Defina quem escreve cada dado durante a migração e evite dual writes sem reconciliação. Meça releases coordenados, clareza de ownership, isolamento de falhas e lead time. Mais deployables não são automaticamente melhores. **Referências:** [Martin Fowler: Strangler Fig](https://martinfowler.com/bliki/StranglerFigApplication.html), [Martin Fowler: Monolith First](https://martinfowler.com/bliki/MonolithFirst.html).

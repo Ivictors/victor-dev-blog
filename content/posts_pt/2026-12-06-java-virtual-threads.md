@@ -19,3 +19,15 @@ Uma virtual thread pode ser suspensa enquanto espera I/O, permitindo muitas tare
 ## Uma revisão prática
 
 A decisão deve declarar seus limites, seu comportamento diante de falhas e as evidências esperadas. Um padrão é útil quando torna o trade-off visível e oferece uma forma de verificar o resultado.
+
+<!-- deepened-2026 -->
+
+## Modele a fronteira de bloqueio
+
+Virtual threads são baratas de criar, mas os recursos que elas chamam não são ilimitados. Uma requisição pode rodar em uma virtual thread e ainda esperar conexão de banco, conexão HTTP, descritor de arquivo ou rate limit. Dimensione esses pools conforme a dependência, não conforme a quantidade de virtual threads.
+
+O modelo útil é uma tarefa por virtual thread, usando APIs bloqueantes que liberam a carrier durante a espera. Isso pode simplificar o código de servidor em comparação com cadeias de callbacks. Não torna trabalho limitado por CPU mais paralelo que os processadores disponíveis. Use executor ou escopo estruturado com duração limitada, propague cancelamento e configure timeouts.
+
+Meça antes e depois da migração. Compare throughput, latência de cauda, alocações, memória, utilização das carriers e saturação das dependências. Observe pinning causado por blocos `synchronized` longos ou chamadas nativas. A migração é bem-sucedida quando suporta mais espera concorrente sem esgotar outro recurso.
+
+**Referências:** [JEP 444: Virtual Threads](https://openjdk.org/jeps/444), [Guia de virtual threads do Java 21](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html).

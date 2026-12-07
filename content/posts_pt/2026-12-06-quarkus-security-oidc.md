@@ -19,3 +19,15 @@ Um provedor autentica o usuário e emite tokens. O Quarkus valida o token, extra
 ## Uma revisão prática
 
 A decisão deve declarar seus limites, seu comportamento diante de falhas e as evidências esperadas. Um padrão é útil quando torna o trade-off visível e oferece uma forma de verificar o resultado.
+
+<!-- deepened-2026 -->
+
+## Autenticação é apenas a primeira fronteira
+
+OIDC conecta a aplicação a um provedor de identidade. O provedor autentica o usuário; o Quarkus valida o token e cria uma `SecurityIdentity`. A aplicação ainda decide se aquela identidade pode acessar o recurso. Um token válido pode pertencer ao audience, tenant ou proprietário errado.
+
+Em serviços com bearer token, valide issuer, audience, assinatura, expiração e scopes ou roles exigidos. Em aplicações de navegador, Authorization Code Flow mantém a interação no provedor e devolve tokens pelo fluxo da aplicação. Não coloque client secret no código do navegador. Use URIs de redirecionamento exatas e proteja state e nonce conforme o provedor.
+
+A autorização deve ser testada nas camadas de endpoint e negócio. Inclua casos sem token, token malformado, expirado, audience incorreto, role ausente e role válida tentando acessar o recurso de outro usuário. Anotações como `@RolesAllowed` ajudam, mas não substituem a verificação de propriedade no domínio.
+
+**Referências:** [Segurança no Quarkus](https://quarkus.io/guides/security/), [Authorization Code Flow no Quarkus](https://quarkus.io/guides/security-oidc-code-flow-authentication).

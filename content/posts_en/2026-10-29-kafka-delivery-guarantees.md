@@ -41,3 +41,9 @@ For Kafka-to-Kafka processing, transactions can coordinate produced records with
 Before promising a guarantee, I would record the partition key, partition count, `acks`, replication, `min.insync.replicas`, retry policy, offset commit point, and how the destination handles duplicates. That turns a label such as *at least once* into a testable description of the whole flow.
 
 **Sources:** [Apache Kafka design](https://kafka.apache.org/35/design/design/) and [Java producer configuration](https://kafka.apache.org/42/configuration/producer-configs/). This article grew out of my Full Cycle notes on topics, partitions, producers, and consumers.
+
+<!-- deepened-2026 -->
+
+## Define the boundary of the guarantee
+
+`acks=all` confirms broker replication, not a database update or external HTTP call. Idempotent producer mode protects producer retries in its supported session; a consumer can still redeliver after a crash between the side effect and offset commit. Kafka transactions connect produced records and consumed offsets for Kafka-to-Kafka processing, while external destinations need idempotency or an atomic boundary. Test producer retry, consumer crash, rebalance, and destination timeout separately. **References:** [Kafka producer configs](https://kafka.apache.org/documentation/#producerconfigs), [Kafka delivery semantics](https://kafka.apache.org/documentation/#semantics), [Kafka transactions](https://kafka.apache.org/documentation/#transactions).
