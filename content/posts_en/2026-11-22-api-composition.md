@@ -38,3 +38,11 @@ API Composition is a practical read model for distributed data. Its cost is expl
 Limit fan-out when a request returns a list, or a single page can create an N+1 request pattern. Cache only when freshness and invalidation are explicit. Authorization still belongs to each service that owns the resource.
 
 **Source:** [Microservices.io — API Composition](https://microservices.io/patterns/data/api-composition.html).
+
+<!-- deepened-2026 -->
+
+## Trade-offs to make explicit
+
+Composition reduces data coupling but adds network calls, partial failure, and latency. Define parallelism, timeout, fallback, and response ownership. Never hide a required dependency failure as an empty successful response.
+
+**Further reading:** [Martin Fowler: API Gateway](https://martinfowler.com/articles/microservices.html#ArchitecturalJigsaw), [HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110).

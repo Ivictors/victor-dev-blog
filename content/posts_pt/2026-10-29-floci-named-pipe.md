@@ -35,3 +35,9 @@ O teste unitário verifica as três escolhas de configuração: `npipe` desativa
 Um timeout no cliente não cobre necessariamente todos os caminhos de I/O do transporte subjacente. Quando uma operação parece travar, identificar em qual chamada ela realmente parou evita corrigir o componente errado. Aqui, o diagnóstico separou o pull da imagem da validação de uma conexão anterior e permitiu limitar a correção ao `npipe`.
 
 **Código e contexto:** [issue #5394](https://github.com/floci-io/floci/issues/5394) · [PR #5400](https://github.com/floci-io/floci/pull/5400).
+
+<!-- deepened-2026 -->
+
+## Diagnostique a camada realmente bloqueada
+
+O teste parecia falha no download, mas o thread dump mostrou o cliente validando uma conexão ociosa antes do pull. Separe orquestração, pool, named pipe, daemon e registry. Colete thread dump e compare conexão reutilizada com conexão nova. O teste de regressão deve cobrir pipe bloqueado e conexão saudável. Docker Desktop no Windows e sockets Linux possuem modos de falha diferentes. **Referências:** [Docker Engine API](https://docs.docker.com/engine/api/), [Troubleshooting do Testcontainers](https://java.testcontainers.org/troubleshooting/).

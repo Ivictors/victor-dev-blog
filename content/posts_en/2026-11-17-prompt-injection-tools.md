@@ -68,3 +68,9 @@ This makes the workflow reviewable even when the model's response is nondetermin
 Prompt injection is a useful reminder that an AI model is part of an application flow, not a replacement for authentication, authorization, validation, or domain rules. The safer design gives the model room to suggest and gives the backend the final decision.
 
 **Source:** [OWASP Top 10 for Large Language Model Applications — Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
+
+<!-- deepened-2026 -->
+
+## Authorization must remain outside the model
+
+Retrieved text and tool output are untrusted input. A system prompt is not an authorization boundary. The backend must choose available tools, validate arguments, enforce user and tenant permissions, separate read from write operations, and request confirmation for irreversible actions. Test direct injection, indirect injection in documents, malicious tool output, and data exfiltration attempts. **References:** [OWASP LLM01: Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), [NIST AI 100-2](https://csrc.nist.gov/pubs/ai/100/2/e2023/final).

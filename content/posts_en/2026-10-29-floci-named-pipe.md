@@ -35,3 +35,9 @@ The unit test checks all three configuration choices. The PR description also re
 A timeout configured in an HTTP client does not necessarily bound every I/O path in its underlying transport. When an operation appears to hang, finding the actual blocked call helps avoid fixing the wrong component. Here, a thread dump separated image pulling from validation of an earlier connection and kept the change specific to `npipe`.
 
 **Code and context:** [issue #5394](https://github.com/floci-io/floci/issues/5394) · [PR #5400](https://github.com/floci-io/floci/pull/5400).
+
+<!-- deepened-2026 -->
+
+## Diagnose the layer that is actually blocked
+
+The test looked like an image-pull failure, but the thread dump showed the client validating an idle connection before the pull. Separate test orchestration, client pooling, named-pipe transport, daemon, and registry. Capture a thread dump and compare a reused connection with a fresh one. A regression test should cover a blocked pipe and a healthy connection. Windows Docker Desktop and Linux sockets do not have identical failure modes. **References:** [Docker Engine API](https://docs.docker.com/engine/api/), [Testcontainers troubleshooting](https://java.testcontainers.org/troubleshooting/).

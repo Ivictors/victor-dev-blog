@@ -35,3 +35,11 @@ Start with the question and choose the smallest useful zoom. Label responsibilit
 **Source:** [C4 model diagrams](https://c4model.com/diagrams).
 
 Every diagram should state its type and scope, name responsibilities, and label relationships with their direction and protocol when relevant. Context and container diagrams often last longer; component and code diagrams change faster. Use only the levels that answer a real question.
+
+<!-- deepened-2026 -->
+
+## Use diagrams to answer a decision
+
+Name the audience, scope, and date of the diagram. Label protocols and ownership, and link the diagram to the decision it explains. A diagram that cannot answer a concrete question is documentation noise.
+
+**Further reading:** [C4 model](https://c4model.com/diagrams).

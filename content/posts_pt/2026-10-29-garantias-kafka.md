@@ -41,3 +41,9 @@ Para processamento de Kafka para Kafka, transações podem coordenar registros p
 Antes de prometer uma garantia, eu anotaria: chave de partição, número de partições, `acks`, replicação, `min.insync.replicas`, política de retries, momento do commit do offset e comportamento do destino diante de duplicatas. Isso transforma um rótulo como *at least once* em uma descrição testável do fluxo inteiro.
 
 **Fontes:** [design do Apache Kafka](https://kafka.apache.org/35/design/design/) e [configuração do produtor Java](https://kafka.apache.org/42/configuration/producer-configs/). Este artigo parte das minhas notas de Full Cycle sobre tópicos, partições, produtores e consumidores.
+
+<!-- deepened-2026 -->
+
+## Defina o limite da garantia
+
+`acks=all` confirma replicação no broker, não atualização de banco ou chamada HTTP. Produtor idempotente protege retries do produtor na sessão suportada; o consumidor ainda pode redeliver após cair entre efeito externo e commit do offset. Transações Kafka conectam registros e offsets no processamento Kafka-to-Kafka; destinos externos precisam de idempotência ou fronteira atômica. Teste retry, queda, rebalanceamento e timeout separadamente. **Referências:** [Configurações do produtor](https://kafka.apache.org/documentation/#producerconfigs), [Semânticas de entrega](https://kafka.apache.org/documentation/#semantics), [Transações](https://kafka.apache.org/documentation/#transactions).

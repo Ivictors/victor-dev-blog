@@ -47,3 +47,9 @@ Replacing a local transaction with several remote calls does not preserve its be
 I would start with a clear domain boundary, a verifiable reason to separate it, and a plan for data and operations. If I cannot explain who owns each rule, how changes will be deployed, and what happens after a partial failure, the extraction is not ready yet. Making those decisions explicit improves the architecture, whether it remains a modular monolith or becomes separate services.
 
 **Further reading:** [Martin Fowler's Strangler Fig](https://martinfowler.com/bliki/StranglerFigApplication.html). This article grew out of my Full Cycle notes on architecture fundamentals, DDD, and migration from monoliths to microservices.
+
+<!-- deepened-2026 -->
+
+## Extraction changes ownership
+
+A service is useful when a team can own behavior, data, deployment, and operations with fewer coordinated changes. Strangler Fig routes one capability to a new component while the rest stays in the monolith. Define who writes each piece of data during migration and avoid dual writes without reconciliation. Measure coordinated releases, ownership clarity, failure isolation, and lead time. More deployables are not automatically better. **References:** [Martin Fowler: Strangler Fig](https://martinfowler.com/bliki/StranglerFigApplication.html), [Martin Fowler: Monolith First](https://martinfowler.com/bliki/MonolithFirst.html).

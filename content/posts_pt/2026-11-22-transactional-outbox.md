@@ -44,3 +44,11 @@ O Outbox é valioso porque torna explícito o limite de falha. Sua garantia term
 Para eventos do mesmo agregado, o relay também precisa preservar a ordem exigida pelo domínio. Uma chave estável e uma estratégia de concorrência devem impedir que `PedidoCancelado` seja publicado antes de `PedidoCriado`.
 
 **Fonte:** [Microservices.io — Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html).
+
+<!-- deepened-2026 -->
+
+## O relay faz parte do design
+
+A outbox fecha a lacuna entre banco e evento, mas o relay pode publicar a mesma linha mais de uma vez. Acompanhe estado de entrega, use consumidor idempotente e defina retenção e limpeza. Exactly-once não é garantido para efeitos externos.
+
+**Leitura complementar:** [Transactional Outbox no Microservices.io](https://microservices.io/patterns/data/transactional-outbox.html), [Semânticas de entrega do Kafka](https://kafka.apache.org/documentation/#semantics).

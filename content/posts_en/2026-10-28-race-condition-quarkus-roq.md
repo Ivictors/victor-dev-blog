@@ -46,3 +46,11 @@ An asynchronous operation can finish successfully while leaving the interface in
 ## Source
 
 The full reproduction report is in [issue #967](https://github.com/quarkiverse/quarkus-roq/issues/967); the integrated change is in [PR #1286](https://github.com/quarkiverse/quarkus-roq/pull/1286).
+
+<!-- deepened-2026 -->
+
+## Reconstructing the interleaving
+
+A race condition is a correctness failure whose result depends on the order of concurrent operations. Build a timeline of the file write, editor state transition, and browser reconnection. Protect the invariant: after a successful save, the editor either receives the new state or reports failure; it never remains loading forever. Test delayed responses, reconnects, failed writes, and repeated submissions.
+
+The general fix for asynchronous UI code is to identify each operation, ignore stale responses, make state transitions explicit, and resolve loading state in both success and failure paths. **References:** [Quarkus Roq](https://github.com/quarkiverse/quarkus-roq), [MDN Promise concurrency](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise).

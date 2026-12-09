@@ -68,3 +68,9 @@ Assim, o fluxo continua revisável mesmo quando a resposta do modelo não é det
 Prompt injection lembra que um modelo de IA faz parte do fluxo da aplicação. Ele não substitui autenticação, autorização, validação ou regras de domínio. Um desenho mais seguro permite que o modelo sugira e mantém a decisão final no backend.
 
 **Fonte:** [OWASP Top 10 para aplicações com modelos de linguagem — Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
+
+<!-- deepened-2026 -->
+
+## Autorização deve ficar fora do modelo
+
+Texto recuperado e saída de tools são entradas não confiáveis. O system prompt não é uma fronteira de autorização. O backend escolhe tools, valida argumentos, aplica permissões de usuário e tenant, separa leitura de escrita e pede confirmação para ações irreversíveis. Teste injection direta, injection em documentos, saída maliciosa e exfiltração de dados. **Referências:** [OWASP LLM01: Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), [NIST AI 100-2](https://csrc.nist.gov/pubs/ai/100/2/e2023/final).

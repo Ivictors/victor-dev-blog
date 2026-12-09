@@ -35,3 +35,11 @@ A Secret Manager is not a custom microservice for passwords. Building one adds d
 The identity check happens before the secret is returned. Prefer workload identities, least-privilege policies, and temporary credentials when the platform supports them. Rotation also requires the application to reload connections safely during the transition.
 
 **Source:** [AWS Secrets Manager best practices](https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html).
+
+<!-- deepened-2026 -->
+
+## Rotation needs an application contract
+
+Secret rotation is incomplete if the service reads credentials only at startup. Define reload behavior, overlap between old and new values, access audit, and failure handling. Never copy secrets into images, source, or logs.
+
+**Further reading:** [AWS Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html), [OWASP Secrets Management](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html).

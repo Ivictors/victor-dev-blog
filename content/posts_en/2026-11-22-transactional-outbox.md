@@ -44,3 +44,11 @@ The Outbox pattern is valuable because it makes the failure boundary explicit. I
 For events from the same aggregate, the relay must also preserve the order required by the domain. A stable key and a concurrency strategy should prevent `OrderCancelled` from being published before `OrderCreated`.
 
 **Source:** [Microservices.io — Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html).
+
+<!-- deepened-2026 -->
+
+## The relay is part of the design
+
+The outbox closes the database-to-event write gap, but a relay can publish the same row more than once. Track delivery state, use an idempotent consumer, and define retention and cleanup. Exactly-once is not implied for external side effects.
+
+**Further reading:** [Microservices.io Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html), [Apache Kafka delivery semantics](https://kafka.apache.org/documentation/#semantics).

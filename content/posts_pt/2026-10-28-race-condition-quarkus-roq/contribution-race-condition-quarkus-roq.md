@@ -50,3 +50,12 @@ Uma operação assíncrona pode terminar corretamente e ainda assim deixar a int
 ## Código-fonte
 
 O relato completo da reprodução está na [issue #967](https://github.com/quarkiverse/quarkus-roq/issues/967); a alteração integrada está no [PR #1286](https://github.com/quarkiverse/quarkus-roq/pull/1286).
+
+
+<!-- deepened-2026 -->
+
+## Reconstruindo a intercalação
+
+Race condition é uma falha de correção cujo resultado depende da ordem de operações concorrentes. Construa uma linha do tempo da gravação, mudança de estado e reconexão do navegador. Proteja a invariante: depois de salvar, o editor recebe o novo estado ou informa a falha; nunca fica carregando indefinidamente. Teste respostas atrasadas, reconexões, falhas de escrita e submissões repetidas.
+
+Em interfaces assíncronas, identifique cada operação, ignore respostas antigas, explicite transições e finalize loading em sucesso e falha. **Referências:** [Quarkus Roq](https://github.com/quarkiverse/quarkus-roq), [MDN Promise concurrency](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise).
